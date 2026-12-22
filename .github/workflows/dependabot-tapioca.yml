@@ -94,10 +94,11 @@ jobs:
           bin/tapioca dsl --environment=test
 
       - name: Type check the regenerated RBIs
+        id: typecheck
         run: bin/srb
 
       - name: Explain how to fix a real type error
-        if: failure()
+        if: failure() && steps.typecheck.outcome == 'failure'
         run: |
           echo "::error::Regenerating the RBI surfaced a real Sorbet error, not just a stale file. Nothing has been pushed to this branch."
           echo ""
